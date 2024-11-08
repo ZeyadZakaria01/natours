@@ -13,7 +13,7 @@ const NotFound = () => {
                                 <p className="text-7xl md:text-8xl lg:text-9xl font-bold leading-none tracking-tight dark:text-black">
                                     404
                                 </p>
-                                <p className="text-4xl md:text-5xl lg:text-6xl mt-2 font-bold leading-none tracking-tight dark:text-black">
+                                <p className="text-3xl md:text-4xl lg:text-5xl mt-2 font-bold leading-none tracking-tight dark:text-black">
                                     Page Not Found
                                 </p>
                                 <p className="text-lg md:text-xl lg:text-2xl text-gray-500 my-12">

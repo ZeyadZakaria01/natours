@@ -4,7 +4,7 @@ const Contact = () => {
             <div className=" py-24 relative">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                     <div>
-                        <h1 className="text-gray-900 text-4xl font-extrabold leading-none  tracking-tight dark:text-black">
+                        <h1 className="text-gray-900 text-5xl font-extrabold leading-none  tracking-tight dark:text-black">
                             Get in Touch with Us
                         </h1>
                         <p className="mt-8 max-w-4xl text-xl text-gray-500">
