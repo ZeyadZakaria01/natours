@@ -15,7 +15,7 @@ const Navbar = () => {
     return (
         <>
             {/* <!-- component --> */}
-            <header className="header sticky top-0 bg-white shadow-md flex items-center justify-between px-2 py-1">
+            <header className="header top-0 bg-white shadow-md flex items-center justify-between px-2 py-1">
                 {/* <!-- logo --> */}
                 <h1 className="w-3/12">
                     <NavLink to="/">
