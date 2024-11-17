@@ -4,7 +4,7 @@ process.on('uncaughtException', function (err) {
 });
 
 const dotenv = require('dotenv');
-dotenv.config({ path: './config.env' });
+dotenv.config({ path: './.env' });
 
 const app = require('./app');
 const mongoose = require('mongoose');
