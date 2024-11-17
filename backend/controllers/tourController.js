@@ -5,9 +5,9 @@ const AppError = require('../utils/appError');
 const catchAsync = require('./../utils/catchAsync');
 
 exports.aliasTopTours = catchAsync(async (req, res, next) => {
-    req.query.limit = '5';
+    req.query.limit = '3';
     req.query.sort = '-ratingsAverage,price';
-    req.query.fields = 'name,price,ratingsAverage,summary,difficulty';
+    // req.query.fields = 'name,price,ratingsAverage,summary,difficulty';
     next();
 });
 

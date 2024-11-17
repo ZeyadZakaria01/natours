@@ -11,7 +11,7 @@ router.use('/:tourId/reviews', reviewRouter);
 
 /* ------------------------------ Useful Routes ----------------------------- */
 router
-    .route('/top-5-cheap')
+    .route('/top-3-cheap')
     .get(tourController.aliasTopTours, tourController.getAllTours);
 
 router.route('/tour-stats').get(tourController.getTourStats);
