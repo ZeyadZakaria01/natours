@@ -1,3 +1,5 @@
+import { NavLink } from 'react-router-dom';
+
 import about from '../assets/images/about.jpg';
 
 const About = () => {
@@ -13,32 +15,26 @@ const About = () => {
                                     Travel
                                 </h1>
                                 <p className="text-gray-500 text-base font-normal leading-relaxed lg:text-start text-center">
-                                    At Natours, we believe that travel is a
-                                    powerful way to connect people and cultures,
-                                    fostering a sense of unity and mutual
-                                    understanding. Through our collaborative
-                                    approach, we work closely with local
-                                    communities, guides, and artisans to offer
-                                    authentic experiences that honor diverse
-                                    perspectives and traditions. Each of our
-                                    tours is designed to not only provide
-                                    unforgettable adventures but also empower
-                                    the communities we visit, supporting local
-                                    economies and preserving cultural heritage.
-                                    By choosing Natours, you are not just
-                                    exploring new destinations; you are
-                                    contributing to a more connected, respectful
-                                    world where travel is a bridge that brings
-                                    us closer together. Join us to experience
-                                    journeys that inspire, uplift, and create
-                                    lasting positive impacts.
+                                    At Natours, we believe travel connects
+                                    people and cultures, fostering unity and
+                                    understanding. We collaborate with local
+                                    communities to offer authentic experiences
+                                    that honor diverse perspectives. Our tours
+                                    provide unforgettable adventures while
+                                    empowering local economies and preserving
+                                    cultural heritage. Choosing Natours means
+                                    exploring new destinations and contributing
+                                    to a connected, respectful world. Join us
+                                    for journeys that inspire, uplift, and
+                                    create lasting positive impact.
                                 </p>
                             </div>
-                            <button className="sm:w-fit w-full px-3.5 py-2 bg-green-500 hover:bg-indigo-800 transition-all duration-700 ease-in-out rounded-lg shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)] justify-center items-center flex">
-                                <span className="px-1.5 text-white text-sm font-medium leading-6">
-                                    Explore Tours
-                                </span>
-                            </button>
+                            <NavLink
+                                to="/tours"
+                                className="px-8 py-3 font-semibold rounded bg-green-500 dark:text-gray-50"
+                            >
+                                Explore Tours
+                            </NavLink>
                         </div>
                         <img
                             className="lg:mx-0 mx-auto h-full rounded-3xl object-cover"
