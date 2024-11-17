@@ -5,6 +5,7 @@ const rateLimit = require('express-rate-limit');
 const mongoSanitize = require('express-mongo-sanitize');
 const { xss } = require('express-xss-sanitizer');
 const hpp = require('hpp');
+const cors = require('cors');
 
 const tourRouter = require('./routes/tourRoutes');
 const userRouter = require('./routes/userRoutes');
@@ -16,6 +17,9 @@ const AppError = require('./utils/appError');
 const app = express();
 
 /* ------------------------------- Middlewares ------------------------------ */
+
+// Implement CORS
+app.use(cors());
 
 // Set security HTTP headers
 app.use(helmet());
@@ -29,7 +33,7 @@ if (process.env.NODE_ENV === 'development') {
 // Limit requests from same API
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 20,
+    limit: 10000,
     message: 'Too many requests from this IP, please try again in an hour!',
 });
 app.use('/api', limiter);
