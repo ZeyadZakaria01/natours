@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
-
-import about from '../assets/images/about.jpg';
+import resolveImageUrl from '../../utils/resolveImageUrl';
 
 const About = () => {
     return (
@@ -38,7 +37,7 @@ const About = () => {
                         </div>
                         <img
                             className="lg:mx-0 mx-auto h-full rounded-3xl object-cover"
-                            src={about}
+                            src={resolveImageUrl('/pages/about.jpg')}
                             alt="about Us image"
                         />
                     </div>

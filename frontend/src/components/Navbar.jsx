@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
-
-import logoGreen from '../assets/images/logo-green.png';
+import resolveImageUrl from '../../utils/resolveImageUrl';
 
 const Navbar = () => {
     const getNavLinkClass = ({ isActive }) => {
@@ -20,7 +19,7 @@ const Navbar = () => {
                 <h1 className="w-3/12">
                     <NavLink to="/">
                         <img
-                            src={logoGreen}
+                            src={resolveImageUrl('/shared/logo-green.png')}
                             alt="Logo"
                             className="h-6 w-auto"
                         />

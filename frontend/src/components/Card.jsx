@@ -1,3 +1,6 @@
+import { NavLink } from 'react-router-dom';
+import resolveImageUrl from '../../utils/resolveImageUrl';
+
 const Card = ({ tour }) => {
     return (
         <>
@@ -6,7 +9,7 @@ const Card = ({ tour }) => {
                 <div className="relative flex w-full max-w-[26rem] max-h-[40rem] flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-lg">
                     <div className="relative mx-4 mt-4 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
                         <img
-                            src={`src/assets/tours/${tour.imageCover}`}
+                            src={resolveImageUrl(`/tours/${tour.imageCover}`)}
                             alt="ui/ux review check"
                             className="object-cover w-full h-48 md:h-56 lg:h-64 xl:h-50"
                         />
@@ -120,13 +123,14 @@ const Card = ({ tour }) => {
                         </div>
                     </div>
                     <div className="p-6 pt-3">
-                        <button
-                            className="block w-full select-none rounded-lg bg-green-500 py-3.5 px-7 text-center align-middle font-sans text-sm font-bold uppercase text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
-                            type="button"
-                            data-ripple-light="true"
-                        >
-                            Details
-                        </button>
+                        <div type="button" data-ripple-light="true">
+                            <NavLink
+                                to={`/tours/${tour._id}`}
+                                className="block w-full select-none rounded-lg bg-green-500 py-3.5 px-7 text-center align-middle font-sans text-sm font-bold uppercase text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+                            >
+                                Details
+                            </NavLink>
+                        </div>
                     </div>
                 </div>
             </div>

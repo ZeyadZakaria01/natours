@@ -1,16 +1,15 @@
 import { NavLink } from 'react-router-dom';
-
-import logoGreen from '../assets/images/logo-green.png';
+import resolveImageUrl from '../../utils/resolveImageUrl';
 
 const Footer = () => {
     return (
         <>
-            <footer className="w-full rounded-lg shadow-inner">
+            <footer className="w-full rounded-lg">
                 <div className="w-full  mx-auto p-4 md:py-8">
                     <div className="sm:flex sm:items-center sm:justify-between">
                         <NavLink to="/">
                             <img
-                                src={logoGreen}
+                                src={resolveImageUrl('/shared/logo-green.png')}
                                 alt="Logo"
                                 className="h-6 w-auto"
                             />

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import home from '../assets/images/home.jpg';
+import resolveImageUrl from '../../utils/resolveImageUrl';
 
 const Hero = () => {
     return (
@@ -30,7 +30,7 @@ const Hero = () => {
                     </div>
                 </div>
                 <div className="hidden lg:mt-0 lg:col-span-5 lg:flex">
-                    <img src={home} />
+                    <img src={resolveImageUrl('/pages/home.jpg')} />
                 </div>
             </div>
         </section>

@@ -1,6 +1,5 @@
 import { NavLink } from 'react-router-dom';
-
-import notFound from '../assets/images/404.jpg';
+import resolveImageUrl from '../../utils/resolveImageUrl';
 
 const NotFound = () => {
     return (
@@ -39,7 +38,7 @@ const NotFound = () => {
                         </div>
                         <img
                             className="lg:mx-0 mx-auto h-full rounded-3xl object-cover"
-                            src={notFound}
+                            src={resolveImageUrl('/pages/notFound.jpg')}
                             alt="404 Not Found"
                         />
                     </div>
