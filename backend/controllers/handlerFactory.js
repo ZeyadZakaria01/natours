@@ -35,16 +35,20 @@ exports.getOne = (Model, popOptions = '') =>
 
         res.status(200).json({
             status: 'success',
-            doc,
+            data: {
+                doc,
+            },
         });
     });
 
 exports.createOne = (Model) =>
     catchAsync(async (req, res) => {
-        const newDoc = await Model.create(req.body);
+        const doc = await Model.create(req.body);
         res.status(200).json({
             status: 'success',
-            doc: newDoc,
+            data: {
+                doc,
+            },
         });
     });
 
