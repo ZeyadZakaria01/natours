@@ -4,7 +4,7 @@ import Loading from '../components/Loading';
 import Card from '../components/Card';
 
 const Featured = () => {
-    const { response, loading, error } = useAxiosFetch('/tours//top-3-cheap');
+    const { response, loading, error } = useAxiosFetch('/tours/top-3-cheap');
 
     const tours = response?.data?.docs || [];
 
