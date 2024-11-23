@@ -1,20 +1,23 @@
 import { NavLink } from 'react-router-dom';
 import resolveImageUrl from '../../utils/resolveImageUrl';
+import Dropdown from '../components/Dropdown';
 
 const Navbar = () => {
     const getNavLinkClass = ({ isActive }) => {
         return (
+            'px-5 py-3 border-b-2 border-green-500 ' +
             (isActive
                 ? 'border-opacity-100 text-green-500'
-                : 'border-opacity-0 hover:border-opacity-100 hover:text-green-500 duration-200 cursor-pointer') +
-            ' p-4 border-b-2 border-green-500'
+                : 'border-opacity-0 hover:border-opacity-100 hover:text-green-500 duration-200 cursor-pointer')
         );
     };
 
+    const user = JSON.parse(localStorage.getItem('user'));
+
     return (
-        <>
+        <div>
             {/* <!-- component --> */}
-            <header className="header top-0 bg-white shadow-md flex items-center justify-between px-2 py-1">
+            <header className="header top-0 bg-white flex items-center justify-between px-2 py-1">
                 {/* <!-- logo --> */}
                 <h1 className="w-3/12">
                     <NavLink to="/">
@@ -52,17 +55,22 @@ const Navbar = () => {
                     </ul>
                 </nav>
 
-                {/* <!-- buttons ---> */}
-                <div className="w-3/12 flex justify-end">
-                    <NavLink
-                        to="/login"
-                        className="p-4 border items-center justify-center border-transparent bg-green-500 px-8 py-3 text-white border-lime-900 border-opacity-0 hover:border-opacity-100"
-                    >
-                        Log in <span aria-hidden="true">&rarr;</span>
-                    </NavLink>
-                </div>
+                {user ? (
+                    <div className="w-3/12 flex justify-end">
+                        <Dropdown user={user} />
+                    </div>
+                ) : (
+                    <div className="w-3/12 flex justify-end">
+                        <NavLink
+                            to="/login"
+                            className="p-4 px-6 py-3 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-500 rounded hover:bg-green-400 focus:outline-none focus:ring focus:ring-green-300 focus:ring-opacity-50"
+                        >
+                            Log in <span aria-hidden="true">&rarr;</span>
+                        </NavLink>
+                    </div>
+                )}
             </header>
-        </>
+        </div>
     );
 };
 
