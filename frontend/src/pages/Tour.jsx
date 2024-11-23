@@ -5,6 +5,8 @@ import Background from '../components/Background';
 import Gallery from '../components/Gallery';
 import Features from '../components/Features';
 import Maps from '../components/Maps';
+import BookNow from '../components/BookNow';
+import Error from '../components/Error';
 
 const Tour = () => {
     const { id } = useParams();
@@ -15,14 +17,28 @@ const Tour = () => {
     return (
         <>
             {loading ? (
-                <div className="container px-5 py-24 mx-auto">
+                <div className="container px-12 py-24 mx-auto">
                     <Loading />
                 </div>
             ) : error ? (
-                <div>Error: {error.message}</div>
+                !error.response ? (
+                    <Error
+                        statusCode={500}
+                        name="Internal Server Error"
+                        message="Something went wrong. Please try again later."
+                    />
+                ) : (
+                    <Error
+                        statusCode={error.response.status}
+                        name={error.response.statusText}
+                        message={
+                            error.response.data.message || error.response.data
+                        }
+                    />
+                )
             ) : (
                 <>
-                    <div className="py-4 px-12 mx-auto bg-gray-50">
+                    <div className="py-12 px-24 mx-auto bg-gray-50">
                         <Background
                             image={tour.imageCover}
                             name={tour.name}
@@ -31,9 +47,12 @@ const Tour = () => {
                         />
                         <Features tour={tour} />
                         <Gallery images={tour.images} />
-                        <Maps
-                            locations={[tour.startLocation, ...tour.locations]}
-                        />
+                        <div className="py-12 mx-auto">
+                            <div className="col-span-1 lg:col-span-2 border-2 rounded-lg border-gray-200 border-opacity-50 p-8 bg-gray-150">
+                                <Maps locations={[...tour.locations]} />
+                            </div>
+                        </div>
+                        <BookNow />
                     </div>
                 </>
             )}
