@@ -3,6 +3,7 @@ import axios from 'axios';
 import config from '../config';
 
 const baseUrl = `${config.env.API_BASE_URL}`;
+axios.defaults.withCredentials = true;
 
 const useAxiosFetch = (url) => {
     const [response, setResponse] = useState([]);
@@ -12,7 +13,7 @@ const useAxiosFetch = (url) => {
     useEffect(() => {
         let isMounted = true;
 
-        const getResponse = async () => {
+        const retrieveData = async () => {
             try {
                 const response = await axios.get(`${baseUrl}${url}`);
                 setResponse(response.data);
@@ -22,7 +23,7 @@ const useAxiosFetch = (url) => {
                 setLoading(false);
             }
         };
-        getResponse(() => {
+        retrieveData(() => {
             return { isMounted };
         });
     }, [url]);
