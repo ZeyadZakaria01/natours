@@ -10,7 +10,7 @@ const Featured = () => {
 
     return (
         <>
-            <section className="text-gray-600 body-font">
+            <section className="text-gray-600 body-font shadow-inner">
                 <div className="container px-5 py-10 mx-auto">
                     <div className="text-center mb-20">
                         <h1 className="sm:text-5xl text-4xl font-extrabold title-font text-green-500 mb-4">
@@ -41,9 +41,33 @@ const Featured = () => {
                             </div>
                         )}
                     </div>
-                    <button className="flex mx-auto mt-16 text-white bg-green-500 border-0 py-2 px-8 focus:outline-none rounded text-lg">
-                        <NavLink to="/tours">Explore More</NavLink>
-                    </button>
+                </div>
+                <div className="container flex flex-col items-center px-4 py-12 mx-auto text-center">
+                    <h2 className="max-w-2xl mx-auto text-2xl font-bold tracking-tight text-gray-800 xl:text-3xl ">
+                        Do not miss out!{' '}
+                        <span className="text-green-500">Explore More</span>
+                    </h2>
+
+                    <p className="max-w-4xl mt-6 text-center text-gray-500">
+                        Unleash the potential for growth and success with our
+                        exclusive tours! Step into a world of opportunities,
+                        designed to empower your vision and take your business
+                        to new heights. Let us guide you on this transformative
+                        journey — your success story starts here!
+                    </p>
+
+                    <div
+                        type="button"
+                        data-ripple-light="true"
+                        className="flex mx-auto mt-6"
+                    >
+                        <NavLink
+                            to={`/tours`}
+                            className="select-none bg-green-500 py-2 rounded px-8 text-base  text-center align-middle font-semibold text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
+                        >
+                            Explore More
+                        </NavLink>
+                    </div>
                 </div>
             </section>
         </>
