@@ -6,6 +6,8 @@ const mongoSanitize = require('express-mongo-sanitize');
 const { xss } = require('express-xss-sanitizer');
 const hpp = require('hpp');
 const cors = require('cors');
+const path = require('path');
+const cookieParser = require('cookie-parser');
 
 const tourRouter = require('./routes/tourRoutes');
 const userRouter = require('./routes/userRoutes');
@@ -19,7 +21,10 @@ const app = express();
 /* ------------------------------- Middlewares ------------------------------ */
 
 // Implement CORS
-app.use(cors());
+app.use(cors({ origin: true, credentials: true }));
+
+// Serving static files
+app.use(express.static(path.join(__dirname, 'uploads')));
 
 // Set security HTTP headers
 app.use(helmet());
@@ -33,13 +38,14 @@ if (process.env.NODE_ENV === 'development') {
 // Limit requests from same API
 const limiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 10000,
-    message: 'Too many requests from this IP, please try again in an hour!',
+    limit: 1000,
+    message: 'Too many requests from this IP, please try again later!',
 });
 app.use('/api', limiter);
 
 // Body parser, reading data from body into req.body
 app.use(express.json({ limit: '10kb' }));
+app.use(cookieParser());
 
 // Data sanitization against NoSQL query injection
 app.use(mongoSanitize());
