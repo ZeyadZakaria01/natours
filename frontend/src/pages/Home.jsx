@@ -1,10 +1,10 @@
-import Hero from '../components/Landing';
+import Landing from '../components/Landing';
 import Featured from '../components/Featured';
 
 const Home = () => {
     return (
         <>
-            <Hero />
+            <Landing />
             <Featured />
         </>
     );
