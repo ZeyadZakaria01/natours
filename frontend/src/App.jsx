@@ -6,6 +6,8 @@ import Home from './pages/Home';
 import Tours from './pages/Tours';
 import Tour from './pages/Tour';
 import Login from './pages/Login';
+import Signup from './pages/Signup';
+import Me from './pages/Me';
 
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 
@@ -22,6 +24,8 @@ function App() {
                     <Route path="/about" element={<About />} />
                     <Route path="/contact" element={<Contact />} />
                     <Route path="/login" element={<Login />} />
+                    <Route path="/signup" element={<Signup />} />
+                    <Route path="/me" element={<Me />} />
                     <Route path="*" element={<NotFound />} />
                 </Route>
             </Routes>
