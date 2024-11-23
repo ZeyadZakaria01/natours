@@ -30,7 +30,7 @@ const About = () => {
                             </div>
                             <NavLink
                                 to="/tours"
-                                className="px-8 py-3 font-semibold rounded bg-green-500 dark:text-gray-50"
+                                className="select-none bg-green-500 py-2 rounded px-8 text-lg  text-center align-middle font-semibold text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                             >
                                 Explore Tours
                             </NavLink>

@@ -1,9 +1,9 @@
 import { NavLink } from 'react-router-dom';
 import resolveImageUrl from '../../utils/resolveImageUrl';
 
-const Hero = () => {
+const Landing = () => {
     return (
-        <section className="bg-white shadow-sm">
+        <section className="bg-white">
             <div className="grid max-w-screen-xl px-4 pt-20 pb-8 mx-auto lg:gap-8 xl:gap-0 lg:py-16 lg:grid-cols-12 lg:pt-28">
                 <div className="mr-auto place-self-center lg:col-span-7">
                     <h1 className="max-w-2xl mb-4 text-4xl font-extrabold leading-none tracking-tight md:text-5xl xl:text-6xl dark:text-black">
@@ -17,15 +17,9 @@ const Hero = () => {
                     <div className="space-y-4 sm:flex sm:space-y-0 sm:space-x-4">
                         <NavLink
                             to="/tours"
-                            className="px-8 py-3 font-semibold rounded bg-green-500 dark:text-gray-50"
+                            className="rounded px-8 py-3 select-none bg-green-500 text-center align-middle font-sans text-sm font-bold text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                         >
                             Explore Tours
-                        </NavLink>
-                        <NavLink
-                            to="/login"
-                            className="p-4 border items-center justify-center border-transparent bg-green-500 px-8 py-3 text-white border-lime-900 border-opacity-0 hover:border-opacity-100"
-                        >
-                            Log in <span aria-hidden="true">&rarr;</span>
                         </NavLink>
                     </div>
                 </div>
@@ -37,4 +31,4 @@ const Hero = () => {
     );
 };
 
-export default Hero;
+export default Landing;
