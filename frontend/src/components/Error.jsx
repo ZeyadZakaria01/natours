@@ -13,11 +13,11 @@ const Error = ({ statusCode, name, message }) => {
         );
     }
     return (
-        <section className="py-12 relative flex items-center h-screen bg-gray-50">
+        <section className="py-24 relative flex items-center">
             <div className="w-full max-w-7xl px-4 md:px-5 lg:px-5 mx-auto">
-                <div className="grid lg:grid-cols-2 grid-cols-1 gap-8 place-items-center">
-                    <div className="w-full flex flex-col items-center lg:items-start text-center lg:text-left gap-10">
-                        <div className="flex flex-col items-center lg:items-start gap-3">
+                <div className="grid lg:grid-cols-2 grid-cols-1 gap-0 place-items-center">
+                    <div className="w-full flex flex-col items-center text-center gap-10">
+                        <div className="flex flex-col items-center lg:items-start gap-2">
                             <p className="text-7xl md:text-8xl lg:text-9xl font-bold leading-none tracking-tight text-gray-400">
                                 {statusCode}
                             </p>
