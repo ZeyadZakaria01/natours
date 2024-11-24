@@ -5,8 +5,6 @@ import config from '../config';
 import logout from '../services/logout';
 
 const Dropdown = ({ user }) => {
-    console.log(user);
-
     const [open, setOpen] = useState(false); // useState to manage dropdown toggle
 
     return (
@@ -21,7 +19,7 @@ const Dropdown = ({ user }) => {
                     <div className="flex justify-center items-center space-x-3 cursor-pointer">
                         <div className="w-12 h-12 rounded-full overflow-hidden border-2 border-green-500">
                             <img
-                                src={`${config.env.API_UPLOAD_ENDPOINT}/${user.photo}`}
+                                src={`${config.env.API_UPLOAD_ENDPOINT}/users/${user.photo}`}
                                 alt="User Profile"
                                 className="w-full h-full object-cover"
                             />

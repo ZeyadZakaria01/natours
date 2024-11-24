@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import resolveImageUrl from '../../utils/resolveImageUrl';
+import config from '../config';
 
 const Card = ({ tour }) => {
     return (
@@ -9,7 +9,7 @@ const Card = ({ tour }) => {
                 <div className="relative flex w-full max-w-[26rem] max-h-[40rem] flex-col rounded-xl bg-white bg-clip-border text-gray-700 shadow-lg">
                     <div className="relative mx-4 mt-4 overflow-hidden rounded-xl bg-blue-gray-500 bg-clip-border text-white shadow-lg shadow-blue-gray-500/40">
                         <img
-                            src={resolveImageUrl(`/tours/${tour.imageCover}`)}
+                            src={`${config.env.API_UPLOAD_ENDPOINT}/tours/${tour.imageCover}`}
                             alt="ui/ux review check"
                             className="object-cover w-full h-48 md:h-56 lg:h-64 xl:h-50"
                         />

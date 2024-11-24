@@ -16,7 +16,7 @@ const Guides = ({ guides }) => {
                             <img
                                 alt="user"
                                 className="w-16 h-16 bg-gray-100 object-cover object-center flex-shrink-0 rounded-full mr-4"
-                                src={`${config.env.API_UPLOAD_ENDPOINT}/${guide.photo}`}
+                                src={`${config.env.API_UPLOAD_ENDPOINT}/users/${guide.photo}`}
                             />
                             <div className="flex-grow">
                                 <h2 className="text-gray-900 title-font font-medium">

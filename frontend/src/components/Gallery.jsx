@@ -1,4 +1,4 @@
-import resolveImageUrl from '../../utils/resolveImageUrl';
+import config from '../config';
 
 const Gallery = ({ images }) => {
     return (
@@ -7,7 +7,7 @@ const Gallery = ({ images }) => {
                 {images.map((image, index) => (
                     <div key={index}>
                         <img
-                            src={resolveImageUrl(`/tours/${image}`)}
+                            src={`${config.env.API_UPLOAD_ENDPOINT}/tours/${image}`}
                             className="rounded-xl rotate-6 hover:rotate-0 duration-500 hover:-translate-y-12 h-full w-full object-cover hover:scale-125 transform origin-bottom"
                             alt="gallery"
                         />

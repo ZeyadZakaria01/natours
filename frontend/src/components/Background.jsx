@@ -1,11 +1,11 @@
-import resolveImageUrl from '../../utils/resolveImageUrl';
+import config from './../config';
 
 const Background = ({ image, name, location, duration }) => {
     return (
         <div
             className="w-full relative bg-no-repeat bg-cover h-[500px] z-0 rounded-xl overflow-hidden"
             style={{
-                backgroundImage: `url(${resolveImageUrl(`/tours/${image}`)})`,
+                backgroundImage: `url('${config.env.API_UPLOAD_ENDPOINT}/tours/${image}')`,
             }}
         >
             <div className="relative top-0 left-0 w-full h-full z-10 bg-black/50 flex items-center justify-center flex-col gap-5 ">
