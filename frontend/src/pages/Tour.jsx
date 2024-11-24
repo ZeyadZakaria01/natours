@@ -21,21 +21,11 @@ const Tour = () => {
                     <Loading />
                 </div>
             ) : error ? (
-                !error.response ? (
-                    <Error
-                        statusCode={500}
-                        name="Internal Server Error"
-                        message="Something went wrong. Please try again later."
-                    />
-                ) : (
-                    <Error
-                        statusCode={error.response.status}
-                        name={error.response.statusText}
-                        message={
-                            error.response.data.message || error.response.data
-                        }
-                    />
-                )
+                <Error
+                    statusCode={404}
+                    name="Page Not Found"
+                    message="Sorry, the tour you are looking for could not be found."
+                />
             ) : (
                 <>
                     <div className="py-12 px-24 mx-auto bg-gray-50">
