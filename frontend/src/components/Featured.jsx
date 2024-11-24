@@ -2,6 +2,7 @@ import { NavLink } from 'react-router-dom';
 import useAxiosFetch from '../hooks/useAxiosFetch';
 import Loading from '../components/Loading';
 import Card from '../components/Card';
+import Error from './Error';
 
 const Featured = () => {
     const { response, loading, error } = useAxiosFetch('/tours/top-3-cheap');
@@ -31,8 +32,23 @@ const Featured = () => {
                     <div className="flex flex-wrap sm:-m-4 -mx-4 -mb-10 -mt-4 md:space-y-0 space-y-6 justify-center">
                         {loading ? (
                             <Loading />
-                        ) : error ? (
-                            <div>Error: {error.message}</div>
+                        ) : error ? ( // TODO: Handle error using alert instead of Error component
+                            !error.response ? (
+                                <Error
+                                    statusCode={500}
+                                    name="Internal Server Error"
+                                    message="Something went wrong. Please try again later."
+                                />
+                            ) : (
+                                <Error
+                                    statusCode={error.response.status}
+                                    name={error.response.statusText}
+                                    message={
+                                        error.response.data.message ||
+                                        error.response.data
+                                    }
+                                />
+                            )
                         ) : (
                             <div className="flex flex-wrap -m-4">
                                 {tours.map((tour) => (
