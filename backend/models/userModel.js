@@ -10,8 +10,8 @@ const userSchema = new mongoose.Schema({
         trim: true,
         minLength: [3, 'A user name must have more or equal then 3 characters'],
         maxLength: [
-            10,
-            'A user name must have less or equal then 10 characters',
+            20,
+            'A user name must have less or equal then 20 characters',
         ],
     },
     email: {
@@ -23,6 +23,7 @@ const userSchema = new mongoose.Schema({
     },
     photo: {
         type: String,
+        default: 'default.jpg',
     },
     role: {
         type: String,
