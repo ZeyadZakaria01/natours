@@ -6,8 +6,8 @@ const handleCastErrorDB = (err) => {
 };
 
 const handleDuplicateFieldsDB = (err) => {
-    const value = err.keyValue.name;
-    const message = `Duplicate field value: ${value}. Please use another value!`;
+    const key = Object.keys(err.keyValue)[0];
+    const message = `This ${key} is already taken. Please use another ${key}!`;
     return new AppError(message, 400);
 };
 
