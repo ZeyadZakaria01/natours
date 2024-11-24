@@ -4,6 +4,25 @@ const handlerFactory = require('./handlerFactory');
 const AppError = require('./../utils/appError');
 const catchAsync = require('./../utils/catchAsync');
 
+const upload = require('./../utils/upload');
+const sharp = require('sharp');
+
+exports.uploadUserPhoto = upload.single('photo');
+
+exports.resizeUserPhoto = catchAsync(async (req, res, next) => {
+    if (!req.file) return next();
+
+    req.body.photo = `${req.user.id}.jpeg`;
+
+    await sharp(req.file.buffer)
+        .resize(500, 500)
+        .toFormat('jpeg')
+        .jpeg({ quality: 90 })
+        .toFile(`uploads/users/${req.body.photo}`);
+
+    next();
+});
+
 const filterObj = (obj, ...allowedFields) => {
     const newObj = {};
     Object.keys(obj).filter((key) => {
@@ -25,8 +44,10 @@ exports.updateMe = catchAsync(async (req, res, next) => {
         );
     }
 
-    const filteredBody = filterObj(req.body, 'name', 'email');
+    // 2. Filtered out unwanted fields names that are not allowed to be updated
+    const filteredBody = filterObj(req.body, 'name', 'email', 'photo');
 
+    // 3. Update user document
     const updatedUser = await User.findByIdAndUpdate(
         req.user.id,
         filteredBody,
