@@ -2,7 +2,6 @@ import resolveImageUrl from '../../utils/resolveImageUrl';
 import { NavLink } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import useAxiosPost from '../hooks/useAxiosPost';
-import Loading from '../components/Loading';
 import { useEffect } from 'react';
 
 const Login = () => {
@@ -102,13 +101,15 @@ const Login = () => {
                             {...register('password')}
                         />
                     </div>
-                    <p className="mt-3 text-sm text-red-500">{error}</p>
+                    <p className="mt-3 text-sm text-red-500">
+                        {!loading && error}
+                    </p>
                     <div className="mt-6">
                         <button
                             className="w-full px-6 py-3 text-sm font-medium tracking-wide text-white capitalize transition-colors duration-300 transform bg-green-500 rounded-lg hover:bg-green-400 focus:outline-none focus:ring focus:ring-green-300 focus:ring-opacity-50"
                             disabled={loading}
                         >
-                            {loading ? <Loading /> : 'Log in'}
+                            {loading ? 'Processing...' : 'Log in'}
                         </button>
 
                         <div className="mt-6 text-center ">
