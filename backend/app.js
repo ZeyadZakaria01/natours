@@ -45,6 +45,7 @@ app.use('/api', limiter);
 
 // Body parser, reading data from body into req.body
 app.use(express.json({ limit: '10kb' }));
+app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 app.use(cookieParser());
 
 // Data sanitization against NoSQL query injection
@@ -65,7 +66,7 @@ const whitelist = [
 app.use(hpp({ whitelist }));
 
 // Serving static files
-app.use(express.static(`${__dirname}/public`));
+app.use(express.static(`${__dirname}/uploads`));
 
 // Test middleware
 app.use((req, res, next) => {
