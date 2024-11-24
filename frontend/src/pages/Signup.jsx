@@ -41,7 +41,7 @@ const Signup = () => {
                 >
                     <img
                         className="w-auto h-7 sm:h-8"
-                        src={resolveImageUrl('/shared/logo-green-round.png')}
+                        src={resolveImageUrl('logo-green-round.png')}
                         alt=""
                     />
 

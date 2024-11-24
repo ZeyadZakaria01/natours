@@ -37,7 +37,7 @@ const About = () => {
                         </div>
                         <img
                             className="lg:mx-0 mx-auto h-full rounded-3xl object-cover"
-                            src={resolveImageUrl('/pages/about.jpg')}
+                            src={resolveImageUrl('about.jpg')}
                             alt="about Us image"
                         />
                     </div>

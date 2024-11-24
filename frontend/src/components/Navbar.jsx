@@ -22,7 +22,7 @@ const Navbar = () => {
                 <h1 className="w-3/12">
                     <NavLink to="/">
                         <img
-                            src={resolveImageUrl('/shared/logo-green.png')}
+                            src={resolveImageUrl('logo-green.png')}
                             alt="Logo"
                             className="h-6 w-auto"
                         />

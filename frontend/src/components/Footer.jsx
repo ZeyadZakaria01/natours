@@ -9,7 +9,7 @@ const Footer = () => {
                     <div className="sm:flex sm:items-center sm:justify-between">
                         <NavLink to="/">
                             <img
-                                src={resolveImageUrl('/shared/logo-green.png')}
+                                src={resolveImageUrl('logo-green.png')}
                                 alt="Logo"
                                 className="h-6 w-auto"
                             />

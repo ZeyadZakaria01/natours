@@ -24,7 +24,7 @@ const Landing = () => {
                     </div>
                 </div>
                 <div className="hidden lg:mt-0 lg:col-span-5 lg:flex">
-                    <img src={resolveImageUrl('/pages/home.jpg')} />
+                    <img src={resolveImageUrl('home.jpg')} />
                 </div>
             </div>
         </section>

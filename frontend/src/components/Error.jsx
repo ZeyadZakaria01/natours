@@ -46,7 +46,7 @@ const Error = ({ statusCode, name, message }) => {
                     </div>
                     <img
                         className="lg:mx-0 mx-auto rounded-3xl object-cover max-h-[350px] lg:max-h-[550px] w-auto"
-                        src={resolveImageUrl('/shared/error.png')}
+                        src={resolveImageUrl('error.png')}
                         alt="404 Not Found"
                     />
                 </div>
