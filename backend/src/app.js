@@ -24,7 +24,7 @@ const app = express();
 app.use(cors({ origin: true, credentials: true }));
 
 // Serving static files
-app.use(express.static(path.join(__dirname, 'uploads')));
+app.use(express.static(path.join(__dirname, '..', 'uploads')));
 
 // Set security HTTP headers
 app.use(helmet());

@@ -1,5 +1,5 @@
 import { NavLink } from 'react-router-dom';
-import resolveImageUrl from '../../utils/resolveImageUrl';
+import resolveImageUrl from '../utils/resolveImageUrl';
 import Dropdown from '../components/Dropdown';
 
 const Navbar = () => {

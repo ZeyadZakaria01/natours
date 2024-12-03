@@ -1,4 +1,4 @@
-import resolveImageUrl from '../../utils/resolveImageUrl';
+import resolveImageUrl from '../utils/resolveImageUrl';
 import { NavLink } from 'react-router-dom';
 import { useForm } from 'react-hook-form';
 import useAxiosPost from '../hooks/useAxiosPost';
