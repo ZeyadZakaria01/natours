@@ -7,6 +7,7 @@ import Features from '../components/Features';
 import Maps from '../components/Maps';
 import BookNow from '../components/BookNow';
 import Error from '../components/Error';
+import Reviews from '../components/Reviews';
 
 const Tour = () => {
     const { id } = useParams();
@@ -40,9 +41,14 @@ const Tour = () => {
                         <div className="py-12 mx-auto">
                             <div className="col-span-1 lg:col-span-2 border-2 rounded-lg border-gray-200 border-opacity-50 p-8 bg-gray-150">
                                 <Maps locations={[...tour.locations]} />
+                                <BookNow />
                             </div>
                         </div>
-                        <BookNow />
+                        <div className="mx-auto">
+                            <div className="col-span-1 lg:col-span-2 border-2 rounded-lg border-gray-200 border-opacity-50 p-8 bg-gray-150">
+                                <Reviews reviews={tour.reviews} />
+                            </div>
+                        </div>
                     </div>
                 </>
             )}
