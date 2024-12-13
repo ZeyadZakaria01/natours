@@ -32,7 +32,7 @@ const createSendToken = (res, statusCode, user) => {
     res.status(statusCode).json({
         status: 'success',
         token,
-        data: { user },
+        data: { doc: user },
     });
 };
 
