@@ -7,6 +7,7 @@ const router = express.Router();
 /* -------------------------- Authentication Routes ------------------------- */
 router.post('/signup', authMiddleware.signup);
 router.post('/login', authMiddleware.login);
+router.get('/logout', authMiddleware.logout);
 router.post('/forgotPassword', authMiddleware.forgotPassword);
 router.patch('/resetPassword/:token', authMiddleware.resetPassword);
 
