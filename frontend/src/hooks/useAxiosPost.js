@@ -5,15 +5,23 @@ import config from '../config';
 const baseUrl = `${config.env.API_BASE_URL}`;
 axios.defaults.withCredentials = true;
 
-const useAxiosPost = (url) => {
+const useAxiosPost = (url, method = 'post') => {
     const [response, setResponse] = useState(null);
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState(null);
 
+    // Only allow post, put, and patch methods
+    if (!['post', 'put', 'patch'].includes(method)) {
+        throw new Error('Invalid method provided');
+    }
+
     const postToServer = async (data) => {
         setLoading(true);
         try {
-            const res = await axios.post(`${baseUrl}${url}`, data, {
+            const res = await axios({
+                method,
+                url: `${baseUrl}${url}`,
+                data,
                 withCredentials: true,
             });
             setResponse(res.data);
