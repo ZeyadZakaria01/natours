@@ -47,9 +47,11 @@ function Maps({ locations }) {
 
     return (
         <>
-            <h2 className="max-w-2xl mx-auto text-2xl font-semibold tracking-tight xl:text-3xl mb-5">
-                Explore the Tour Locations on the Interactive Map
-            </h2>
+            <div className="grid py-4 border-y border-gray-200 mb-8">
+                <h2 className="max-w-2xl mx-auto text-2xl font-semibold tracking-tight xl:text-3xl mb-5">
+                    Explore the Tour Locations on the Interactive Map
+                </h2>
+            </div>
             <div className="map-wrap">
                 <div ref={mapContainer} className="map" />
             </div>
