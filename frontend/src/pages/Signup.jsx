@@ -1,8 +1,9 @@
 import resolveImageUrl from '../utils/resolveImageUrl';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import useAxiosPost from '../hooks/useAxiosPost';
+import useAuthContext from '../hooks/useAuthContext';
 
 const Signup = () => {
     const {
@@ -11,7 +12,6 @@ const Signup = () => {
         watch,
         formState: { errors },
     } = useForm({});
-
     const { response, loading, error, postToServer } =
         useAxiosPost('/users/signup');
 
@@ -24,13 +24,25 @@ const Signup = () => {
         await postToServer(dataToServer);
     };
 
+    const { isAuthenticated, login } = useAuthContext();
+    const { state } = useLocation();
+    const navigate = useNavigate();
+    const redirectTo = state?.from || '/';
+
+    // Redirect to home if user is already authenticated
+    useEffect(() => {
+        if (isAuthenticated) {
+            navigate('/', { replace: true });
+        }
+    }, [isAuthenticated, navigate]);
+
     // Save the user to local storage on successful signup
     useEffect(() => {
         if (response) {
-            localStorage.setItem('user', JSON.stringify(response.data.user));
-            window.location.href = '/tours';
+            const { user } = response.data;
+            login(user, redirectTo);
         }
-    }, [response]);
+    }, [response, login, redirectTo]);
 
     return (
         <div className="p-40 shadow-sm min-h-screen bg-gray-50">
@@ -222,6 +234,7 @@ const Signup = () => {
                             <NavLink
                                 to="/login"
                                 className="text-sm text-green-500 hover:underline"
+                                state={{ from: redirectTo }}
                             >
                                 Already have an account?
                             </NavLink>
