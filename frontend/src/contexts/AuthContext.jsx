@@ -30,13 +30,11 @@ const AuthProvider = ({ children }) => {
 
     // TODO: Handle Token expiration using error from useAxiosFetch
 
-    const login = (user, redirectTo) => {
+    const login = (user, redirectTo = null) => {
         setUser(user);
         setIsAuthenticated(true);
         if (redirectTo) {
             navigate(redirectTo, { replace: true });
-        } else {
-            navigate('/', { replace: true });
         }
     };
 
