@@ -1,11 +1,19 @@
 import { NavLink } from 'react-router-dom';
 import { useClickAway } from '@uidotdev/usehooks';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import config from '../config';
-import logout from '../services/logout';
+import useAuthContext from '../hooks/useAuthContext';
 
 const Dropdown = ({ user }) => {
     const [open, setOpen] = useState(false); // useState to manage dropdown toggle
+    const [loggingOut, setLoggingOut] = useState(false); // useState to manage logout state
+
+    const { logout } = useAuthContext();
+    useEffect(() => {
+        if (loggingOut) {
+            logout();
+        }
+    }, [loggingOut, logout]);
 
     return (
         <div
@@ -116,8 +124,7 @@ const Dropdown = ({ user }) => {
                             <li className="font-medium">
                                 <NavLink
                                     onClick={() => {
-                                        logout();
-                                        window.location.href = '/login'; // Redirect to login page
+                                        setLoggingOut(true);
                                     }}
                                     className="flex items-center transform transition-colors duration-200 border-r-4 border-transparent hover:border-red-600"
                                 >
