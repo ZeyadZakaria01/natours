@@ -38,9 +38,8 @@ const Signup = () => {
 
     // Save the user to local storage on successful signup
     useEffect(() => {
-        if (response) {
-            const { user } = response.data;
-            login(user, redirectTo);
+        if (response?.data?.doc) {
+            login(response.data.doc, redirectTo);
         }
     }, [response, login, redirectTo]);
 

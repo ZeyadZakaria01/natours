@@ -28,11 +28,10 @@ const Login = () => {
 
     // Save the user to local storage on successful login
     useEffect(() => {
-        if (response) {
-            const { user } = response.data;
-            login(user, redirectTo);
+        if (response?.data?.doc) {
+            login(response.data.doc, redirectTo);
         }
-    }, [response, login, redirectTo, navigate]);
+    }, [response, login, redirectTo]);
 
     // Clear the password field on error
     useEffect(() => {
