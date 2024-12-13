@@ -11,15 +11,22 @@ const AuthContext = createContext();
 const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [isAuthenticated, setIsAuthenticated] = useState(false);
-    const { response } = useAxiosFetch('/users/me');
+    const [authenticating, setAuthenticating] = useState(true); // To handle re-rendering of the app on page refresh
+    const { response, error } = useAxiosFetch('/users/me');
     const navigate = useNavigate();
 
     useEffect(() => {
         if (response?.data?.doc) {
-            setUser(response.data.doc);
             setIsAuthenticated(true);
+            setUser(response.data.doc);
+            setAuthenticating(false);
         }
-    }, [response]);
+        if (error) {
+            setIsAuthenticated(false);
+            setUser(null);
+            setAuthenticating(false);
+        }
+    }, [response, error]);
 
     // TODO: Handle Token expiration using error from useAxiosFetch
 
@@ -27,10 +34,8 @@ const AuthProvider = ({ children }) => {
         setUser(user);
         setIsAuthenticated(true);
         if (redirectTo) {
-            console.log('Redirecting to:', redirectTo);
             navigate(redirectTo, { replace: true });
         } else {
-            console.log('Redirecting to home');
             navigate('/', { replace: true });
         }
     };
@@ -39,12 +44,13 @@ const AuthProvider = ({ children }) => {
         axios.get(`${baseUrl}/users/logout`);
         setUser(null);
         setIsAuthenticated(false);
-        console.log('Redirecting to home');
         navigate('/', { replace: true });
     };
 
     return (
-        <AuthContext.Provider value={{ user, isAuthenticated, login, logout }}>
+        <AuthContext.Provider
+            value={{ user, isAuthenticated, authenticating, login, logout }}
+        >
             {children}
         </AuthContext.Provider>
     );
