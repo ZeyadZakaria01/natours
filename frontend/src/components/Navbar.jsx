@@ -1,6 +1,7 @@
 import { NavLink } from 'react-router-dom';
 import resolveImageUrl from '../utils/resolveImageUrl';
 import Dropdown from '../components/Dropdown';
+import useAuthContext from '../hooks/useAuthContext';
 
 const Navbar = () => {
     const getNavLinkClass = ({ isActive }) => {
@@ -12,7 +13,7 @@ const Navbar = () => {
         );
     };
 
-    const user = JSON.parse(localStorage.getItem('user'));
+    const { user } = useAuthContext();
 
     return (
         <div>
