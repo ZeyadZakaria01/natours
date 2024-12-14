@@ -125,7 +125,7 @@ const Card = ({ tour }) => {
                     <div className="p-6 pt-3">
                         <div type="button" data-ripple-light="true">
                             <NavLink
-                                to={`/tours/${tour._id}`}
+                                to={`/tours/${tour.slug}`}
                                 className="block w-full select-none rounded bg-green-500 py-3.5 px-7 text-center align-middle font-sans text-sm font-bold uppercase text-white shadow-md shadow-green-500/20 transition-all hover:shadow-lg hover:shadow-green-500/40 focus:opacity-[0.85] focus:shadow-none active:opacity-[0.85] active:shadow-none disabled:pointer-events-none disabled:opacity-50 disabled:shadow-none"
                             >
                                 Details

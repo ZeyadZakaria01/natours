@@ -11,7 +11,7 @@ import Reviews from '../components/Reviews';
 
 const Tour = () => {
     const { id } = useParams();
-    const { response, loading, error } = useAxiosFetch(`/tours/${id}`);
+    const { response, loading, error } = useAxiosFetch(`/tours/slug/${id}`);
 
     const tour = response?.data?.doc || {};
 

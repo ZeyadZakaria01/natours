@@ -59,6 +59,12 @@ exports.createTour = handlerFactory.createOne(Tour);
 exports.updateTour = handlerFactory.updateOne(Tour);
 exports.deleteTour = handlerFactory.deleteOne(Tour);
 
+exports.getTourBySlug = handlerFactory.getOne(
+    Tour,
+    (popOptions = 'reviews'),
+    (condition = 'slug')
+);
+
 exports.getTourStats = catchAsync(async (req, res) => {
     const stats = await Tour.aggregate([
         {

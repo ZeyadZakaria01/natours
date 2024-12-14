@@ -23,9 +23,16 @@ exports.getAll = (Model) =>
         });
     });
 
-exports.getOne = (Model, popOptions = '') =>
+exports.getOne = (Model, popOptions = '', condition = '') =>
     catchAsync(async (req, res, next) => {
-        const doc = await Model.findById(req.params.id).populate(popOptions);
+        let doc;
+        if (condition) {
+            doc = await Model.findOne({
+                [condition]: req.params.slug,
+            }).populate(popOptions);
+        } else {
+            doc = await Model.findById(req.params.id).populate(popOptions);
+        }
 
         if (!doc) {
             return next(
